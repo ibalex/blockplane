@@ -1,0 +1,2 @@
+NAME  SIZE  USED  FREE  CAP  FRAG  HEALTH  LAYOUT
+tank  7.2T  3.0T  4.2T  41%  12%   ok      raidz1, 3 disks

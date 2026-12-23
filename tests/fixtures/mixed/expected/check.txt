@@ -1,0 +1,11 @@
+CRITICAL  data      3 of 4 disks active
+CRITICAL  data      sde is faulty
+CRITICAL  disk sde  SMART overall health check FAILED: replace this disk
+WARNING   storage   last snapraid sync 366 days ago (limit 2 days)
+WARNING   disk sda  8 pending sectors
+WARNING   disk sde  1520 reallocated sectors
+INFO      data      no scrub recorded by bp yet (bp scrub data)
+INFO      backup    no scrub recorded by bp yet (bp scrub backup)
+INFO      14 disks  SMART unavailable: smartctl not installed (smartmontools): sdb, sdc, sdd, sdf (unused), sdg (unused), sdh, sdi, sdj, sdk, sdl, sdm, sdn, sdo, nvme0n1
+INFO      disk sde  no long self-test on record (bp disk check --long)
+OK  tank, vg0, backup

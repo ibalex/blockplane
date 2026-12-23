@@ -1,0 +1,12 @@
+/dev/mapper/vg0-root / ext4 rw,relatime 0 0
+/dev/nvme0n1p1 /boot/efi vfat rw 0 0
+tank /tank zfs rw,xattr,noacl 0 0
+tank/media /tank/media zfs rw,xattr,noacl 0 0
+/dev/md0 /srv/data btrfs rw,relatime,space_cache=v2,subvolid=256,subvol=/@data 0 0
+/dev/md0 /srv/data/.snapshots btrfs rw,relatime,subvolid=258,subvol=/@snapshots 0 0
+/dev/sdj1 /mnt/disk1 xfs rw 0 0
+/dev/sdk1 /mnt/disk2 xfs rw 0 0
+/dev/sdl1 /mnt/disk3 xfs rw 0 0
+/dev/sdm1 /mnt/parity1 xfs rw 0 0
+1:2:3 /mnt/storage fuse.mergerfs rw,user_id=0,group_id=0,default_permissions,allow_other 0 0
+/dev/sdn /backup btrfs rw,relatime,subvolid=5,subvol=/ 0 0

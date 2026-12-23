@@ -1,0 +1,13 @@
+  pool: tank
+ state: ONLINE
+  scan: scrub repaired 0B in 05:12:44 with 0 errors on Sun Dec  8 05:36:45 2026
+config:
+
+	NAME                                                                       STATE     READ WRITE CKSUM
+	tank                                                                       ONLINE       0     0     0
+	  raidz1-0                                                                 ONLINE       0     0     0
+	    /dev/disk/by-id/ata-WDC_WD40EFRX-68N32N0_WD-WCC7K0000001-part1         ONLINE       0     0     0
+	    /dev/disk/by-id/ata-WDC_WD40EFRX-68N32N0_WD-WCC7K0000002-part1         ONLINE       0     0     0
+	    /dev/disk/by-id/ata-WDC_WD40EFRX-68N32N0_WD-WCC7K0000003-part1         ONLINE       0     0     0
+
+errors: No known data errors

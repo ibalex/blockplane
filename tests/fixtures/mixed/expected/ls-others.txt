@@ -1,0 +1,6 @@
+
+free disks:
+  sdf  3.6T  hdd  WDC WD40EFRX-68N32N0  WD-WCC7K0000009
+
+not active (bp refuses these disks unless --force):
+  zfs pool oldpool, not imported: sdg

@@ -1,0 +1,18 @@
+ARRAY    NAME            TYPE       FS        MOUNT                 USED  SIZE  FREE
+------------------------------------------------------------------------------------
+tank     tank            dataset    zfs       /tank                 3.0T  -     4.2T
+tank     tank/media      dataset    zfs       /tank/media           2.8T  -     4.2T
+tank     tank/vm-disk    zvol       zvol      -                     102G  100G  -
+------------------------------------------------------------------------------------
+data     @data           subvolume  btrfs     /srv/data             -     -     4.1T
+data     @old            subvolume  btrfs     -                     -     -     4.1T
+data     @snapshots      subvolume  btrfs     /srv/data/.snapshots  -     -     4.1T
+------------------------------------------------------------------------------------
+vg0      root            lv         ext4      /                     84G   450G  366G
+vg0      swap            lv         swap      -                     -     16G   -
+------------------------------------------------------------------------------------
+backup   (top level)     subvolume  btrfs     /backup               -     -     1.5T
+------------------------------------------------------------------------------------
+storage  /mnt/storage    mergerfs   mergerfs  /mnt/storage          15T   -     6.5T
+------------------------------------------------------------------------------------
+-        /dev/nvme0n1p1  partition  vfat      /boot/efi             5.7M  511M  505M

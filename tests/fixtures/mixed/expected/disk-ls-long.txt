@@ -1,0 +1,17 @@
+ARRAY    NAME     SIZE  TYPE  MODEL                  SERIAL           WWN                   FIRMWARE  BY-ID                                      STATE   ROLE      NOTE
+tank     sda      3.6T  hdd   WDC WD40EFRX-68N32N0   WD-WCC7K0000001  0x5000c50000000888    82.00A82  ata-WDC_WD40EFRX-68N32N0_WD-WCC7K0000001   ok      raidz1-0
+tank     sdb      3.6T  hdd   WDC WD40EFRX-68N32N0   WD-WCC7K0000002  0x5000c50000000889    82.00A82  ata-WDC_WD40EFRX-68N32N0_WD-WCC7K0000002   ok      raidz1-0
+tank     sdc      3.6T  hdd   WDC WD40EFRX-68N32N0   WD-WCC7K0000003  0x5000c50000000890    82.00A82  ata-WDC_WD40EFRX-68N32N0_WD-WCC7K0000003   ok      raidz1-0
+data     sdd      3.6T  hdd   ST4000VN008-2DR166     ZDH1AAAA         0x5000c50000000539    82.00A82  ata-ST4000VN008-2DR166_ZDH1AAAA            ok      -
+data     sde      3.6T  hdd   ST4000VN008-2DR166     ZDH1BBBB         0x5000c50000000543    82.00A82  ata-ST4000VN008-2DR166_ZDH1BBBB            FAULTY  -
+data     sdh      3.6T  hdd   ST4000VN008-2DR166     ZDH1CCCC         0x5000c50000000547    82.00A82  ata-ST4000VN008-2DR166_ZDH1CCCC            ok      -
+data     sdi      3.6T  hdd   ST4000VN008-2DR166     ZDH1DDDD         0x5000c50000000551    82.00A82  ata-ST4000VN008-2DR166_ZDH1DDDD            ok      -
+vg0      nvme0n1  466G  nvme  Samsung SSD 980 500GB  S64DNX0R000001   eui.002538b000000001  2B4QFXO7  nvme-Samsung_SSD_980_500GB_S64DNX0R000001  ok      -
+backup   sdn      1.8T  hdd   WDC WD20EFZX           S1               0x5000c50000000132    82.00A82  ata-WDC_WD20EFZX_S1                        ok      -
+backup   sdo      1.8T  hdd   WDC WD20EFZX           S2               0x5000c50000000133    82.00A82  ata-WDC_WD20EFZX_S2                        ok      -
+storage  sdj      7.3T  hdd   ST8000VN004-2M2101     ZA1              0x5000c50000000204    82.00A82  ata-ST8000VN004-2M2101_ZA1                 ok      data
+storage  sdk      7.3T  hdd   ST8000VN004-2M2101     ZA2              0x5000c50000000205    82.00A82  ata-ST8000VN004-2M2101_ZA2                 ok      data
+storage  sdl      7.3T  hdd   ST8000VN004-2M2101     ZA3              0x5000c50000000206    82.00A82  ata-ST8000VN004-2M2101_ZA3                 ok      data
+storage  sdm      7.3T  hdd   ST8000VN004-2M2101     ZA4              0x5000c50000000207    82.00A82  ata-ST8000VN004-2M2101_ZA4                 ok      parity
+-        sdf      3.6T  hdd   WDC WD40EFRX-68N32N0   WD-WCC7K0000009  0x5000c50000000896    82.00A82  ata-WDC_WD40EFRX-68N32N0_WD-WCC7K0000009   free    -
+-        sdg      3.6T  hdd   WDC WD40EFRX-68N32N0   WD-WCC7K0000010  0x5000c50000000888    82.00A82  ata-WDC_WD40EFRX-68N32N0_WD-WCC7K0000010   free    -         [zfs pool oldpool, not imported]

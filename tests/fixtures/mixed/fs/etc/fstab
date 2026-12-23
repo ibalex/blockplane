@@ -1,0 +1,2 @@
+# /etc/fstab
+/mnt/disk* /mnt/storage fuse.mergerfs category.create=mfs,moveonenospc=true,allow_other 0 0

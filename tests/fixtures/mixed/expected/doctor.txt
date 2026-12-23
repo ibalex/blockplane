@@ -1,0 +1,18 @@
+AREA      TOOL        STATUS   PACKAGE         NEEDED FOR
+core      lsblk       found    util-linux      listing disks
+zfs       zpool       found    zfsutils-linux  ZFS pools
+mdadm     mdadm       missing  mdadm           creating and repairing md arrays
+lvm       vgs         found    lvm2            LVM sizes and missing-disk checks
+btrfs     btrfs       found    btrfs-progs     Btrfs filesystems
+mergerfs  mergerfs    missing  mergerfs        mergerfs pools
+mergerfs  getfattr    missing  attr            reading mergerfs branches not in fstab
+snapraid  snapraid    missing  snapraid        SnapRAID sync, scrub and status
+luks      cryptsetup  missing  cryptsetup      LUKS encryption
+fs        mkfs.xfs    missing  xfsprogs        XFS filesystems (the default)
+fs        mkfs.ext4   missing  e2fsprogs       ext4 filesystems
+disks     smartctl    found    smartmontools   SMART health and disk tests
+disks     badblocks   missing  e2fsprogs       bp disk burn-in (write test of new disks)
+disks     fio         missing  fio             bp bench
+
+To install what is missing:
+  sudo apt install mdadm mergerfs attr snapraid cryptsetup xfsprogs e2fsprogs fio

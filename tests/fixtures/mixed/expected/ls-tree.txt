@@ -1,0 +1,56 @@
+tank  zfs  raidz1, 3 disks  ok
+   mounted at /tank, 3.0T of 7.2T used (42%), scrub 6 days ago
+   uuid 9283746501928374650
+   ├─ disks
+   │  └─ raidz1-0  online
+   │     ├─ sda  3.6T  online  WDC WD40EFRX-68N32N0  WD-WCC7K0000001
+   │     ├─ sdb  3.6T  online  WDC WD40EFRX-68N32N0  WD-WCC7K0000002
+   │     └─ sdc  3.6T  online  WDC WD40EFRX-68N32N0  WD-WCC7K0000003
+   └─ volumes
+      ├─ tank          /tank        3.0T
+      ├─ tank/media    /tank/media  2.8T
+      └─ tank/vm-disk  zvol         102G
+
+data  mdadm → btrfs  raid5, 4 disks  DEGRADED
+   /dev/md0, mounted at /srv/data, 6.8T of 11T used (62%)
+   uuid 3c5a1f2e-8d4b-4a7e-9f10-6b2d8e4c7a91
+   ! 3 of 4 disks active
+   ! sde is faulty
+   ├─ disks
+   │  ├─ sdd  3.6T  active  ST4000VN008-2DR166  ZDH1AAAA
+   │  ├─ sde  3.6T  faulty  ST4000VN008-2DR166  ZDH1BBBB
+   │  ├─ sdh  3.6T  active  ST4000VN008-2DR166  ZDH1CCCC
+   │  └─ sdi  3.6T  active  ST4000VN008-2DR166  ZDH1DDDD
+   └─ volumes
+      ├─ @data       /srv/data
+      ├─ @old        (not mounted)
+      └─ @snapshots  /srv/data/.snapshots
+
+vg0  lvm  1 PV, 2 LVs  ok
+   465G of 465G allocated (100%)
+   ├─ disks
+   │  └─ nvme0n1  465G  pv, luks  Samsung SSD 980 500GB  S64DNX0R000001
+   └─ volumes
+      ├─ root  /     84G  ext4
+      └─ swap  swap  16G
+
+backup  btrfs  raid1, 2 disks  ok
+   mounted at /backup, 335G of 1.8T used (18%)
+   uuid bbbb-backup
+   ├─ disks
+   │  ├─ sdn  1.8T  device  WDC WD20EFZX  S1
+   │  └─ sdo  1.8T  device  WDC WD20EFZX  S2
+   └─ volumes
+      └─ /  /backup
+
+storage  mergerfs + snapraid  3 data, 1 parity  ok
+   mounted at /mnt/storage, 15T of 22T used (70%), sync 366 days ago
+   ├─ disks
+   │  ├─ data
+   │  │  ├─ d1 /mnt/disk1        sdj  7.3T  data    ST8000VN004-2M2101  ZA1
+   │  │  ├─ d2 /mnt/disk2        sdk  7.3T  data    ST8000VN004-2M2101  ZA2
+   │  │  └─ d3 /mnt/disk3        sdl  7.3T  data    ST8000VN004-2M2101  ZA3
+   │  └─ parity
+   │     └─ parity /mnt/parity1  sdm  7.3T  parity  ST8000VN004-2M2101  ZA4
+   └─ volumes
+      └─ /mnt/storage  mergerfs  15T  create policy mfs

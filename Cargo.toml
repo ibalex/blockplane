@@ -1,0 +1,32 @@
+[package]
+name = "blockplane"
+version = "0.1.0"
+edition = "2024"
+description = "Set up, check and look after storage: ZFS, mdadm, LVM, Btrfs, mergerfs, SnapRAID"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/ibalex/blockplane"
+rust-version = "1.85"
+build = "src/build.rs"
+
+[[bin]]
+name = "bp"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
+# preserve_order: tools list members in a meaningful order (zpool status -j vdevs)
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
+# bp configure (full-screen TUI). 0.29: 0.30 needs Rust 1.86+, bp stays on 1.85 (Debian 13)
+ratatui = { version = "0.29", default-features = false, features = ["crossterm"] }
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
+
+# For testing on a VM or box: no optimisation, no LTO, no debug info, incremental, so a
+# small change rebuilds in seconds (`cargo build --profile fast`, binary in target/fast).
+[profile.fast]
+inherits = "dev"
+debug = false

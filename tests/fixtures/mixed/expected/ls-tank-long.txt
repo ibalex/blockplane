@@ -1,0 +1,12 @@
+tank  zfs  raidz1, 3 disks  ok
+   mounted at /tank, 3.0T of 7.2T used (42%), scrub 6 days ago
+   uuid 9283746501928374650
+   ├─ disks
+   │  └─ raidz1-0  online
+   │     ├─ sda  3.6T  online  WDC WD40EFRX-68N32N0  WD-WCC7K0000001  0x5000c50000000888  ata-WDC_WD40EFRX-68N32N0_WD-WCC7K0000001
+   │     ├─ sdb  3.6T  online  WDC WD40EFRX-68N32N0  WD-WCC7K0000002  0x5000c50000000889  ata-WDC_WD40EFRX-68N32N0_WD-WCC7K0000002
+   │     └─ sdc  3.6T  online  WDC WD40EFRX-68N32N0  WD-WCC7K0000003  0x5000c50000000890  ata-WDC_WD40EFRX-68N32N0_WD-WCC7K0000003
+   └─ volumes
+      ├─ tank          /tank        3.0T
+      ├─ tank/media    /tank/media  2.8T
+      └─ tank/vm-disk  zvol         102G

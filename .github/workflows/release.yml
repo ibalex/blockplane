@@ -1,0 +1,68 @@
+# Pushing a tag like v0.1.0 builds bp as one static file for x86_64 and arm64 and puts
+# both on a GitHub release with their checksums. A pull request that touches this file
+# or the dependencies only builds them.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths: [.github/workflows/release.yml, Cargo.toml, Cargo.lock]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # No C code in bp, so Rust's own linker is enough to cross-compile.
+  CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER: rust-lld
+
+jobs:
+  build:
+    name: Static binaries (x86_64, arm64)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag matches the version in Cargo.toml
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')
+          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "::error::tag $GITHUB_REF_NAME, but Cargo.toml says $version"; exit 1; }
+      - run: rustup target add x86_64-unknown-linux-musl aarch64-unknown-linux-musl
+      - run: cargo build --release --locked --target x86_64-unknown-linux-musl --target aarch64-unknown-linux-musl
+      - name: Collect them with checksums
+        run: |
+          mkdir dist
+          cp target/x86_64-unknown-linux-musl/release/bp dist/bp-linux-x86_64
+          cp target/aarch64-unknown-linux-musl/release/bp dist/bp-linux-arm64
+          cd dist && sha256sum bp-linux-* | tee SHA256SUMS
+      - name: Both are static and start
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends qemu-user
+          file dist/bp-linux-*
+          if readelf -l dist/bp-linux-* | grep INTERP; then echo "::error::not static"; exit 1; fi
+          dist/bp-linux-x86_64 --version
+          dist/bp-linux-x86_64 disk ls
+          qemu-aarch64 dist/bp-linux-arm64 --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bp
+          path: dist/
+
+  publish:
+    name: Publish the release
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: bp
+          path: dist
+      - name: Create it with both files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "bp $GITHUB_REF_NAME" --generate-notes

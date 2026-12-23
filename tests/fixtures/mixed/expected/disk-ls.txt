@@ -1,0 +1,23 @@
+ARRAY    NAME     SIZE  TYPE  MODEL                  SERIAL           STATE   ROLE      NOTE
+------------------------------------------------------------------------------------------------------------------------
+tank     sda      3.6T  hdd   WDC WD40EFRX-68N32N0   WD-WCC7K0000001  ok      raidz1-0
+tank     sdb      3.6T  hdd   WDC WD40EFRX-68N32N0   WD-WCC7K0000002  ok      raidz1-0
+tank     sdc      3.6T  hdd   WDC WD40EFRX-68N32N0   WD-WCC7K0000003  ok      raidz1-0
+------------------------------------------------------------------------------------------------------------------------
+data     sdd      3.6T  hdd   ST4000VN008-2DR166     ZDH1AAAA         ok      -
+data     sde      3.6T  hdd   ST4000VN008-2DR166     ZDH1BBBB         FAULTY  -
+data     sdh      3.6T  hdd   ST4000VN008-2DR166     ZDH1CCCC         ok      -
+data     sdi      3.6T  hdd   ST4000VN008-2DR166     ZDH1DDDD         ok      -
+------------------------------------------------------------------------------------------------------------------------
+vg0      nvme0n1  466G  nvme  Samsung SSD 980 500GB  S64DNX0R000001   ok      -
+------------------------------------------------------------------------------------------------------------------------
+backup   sdn      1.8T  hdd   WDC WD20EFZX           S1               ok      -
+backup   sdo      1.8T  hdd   WDC WD20EFZX           S2               ok      -
+------------------------------------------------------------------------------------------------------------------------
+storage  sdj      7.3T  hdd   ST8000VN004-2M2101     ZA1              ok      data
+storage  sdk      7.3T  hdd   ST8000VN004-2M2101     ZA2              ok      data
+storage  sdl      7.3T  hdd   ST8000VN004-2M2101     ZA3              ok      data
+storage  sdm      7.3T  hdd   ST8000VN004-2M2101     ZA4              ok      parity
+------------------------------------------------------------------------------------------------------------------------
+-        sdf      3.6T  hdd   WDC WD40EFRX-68N32N0   WD-WCC7K0000009  free    -
+-        sdg      3.6T  hdd   WDC WD40EFRX-68N32N0   WD-WCC7K0000010  free    -         [zfs pool oldpool, not imported]
